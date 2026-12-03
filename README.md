@@ -20,9 +20,10 @@ sebaiknya berakhir setidaknya tujuh hari sebelum tanggal eksekusi.
 Semua file di `output/` diberi nomor sesuai urutan tahap pipeline. Mulai dari
 `00_process_details.json` untuk detail akuisisi API dan ringkasan proses, lalu
 ikuti nomor berikutnya untuk hasil cleaning, pemetaan gempa, merge, statistik,
-korelasi, deteksi, dan evaluasi. Baca `15_report.md` untuk ringkasan serta
-tautan ke semua hasil. CSV/JSON rinci memungkinkan setiap baris dan ambang
-detektor diperiksa.
+korelasi, deteksi, dan evaluasi. Grafik moving average bulanan untuk Banten,
+Yogyakarta, dan Bali bernomor `12`–`14`, diikuti tiga grafik ringkasan.
+Baca `18_report.md` untuk rangkaian proses, kesimpulan, dan daftar hasil.
+CSV/JSON rinci memungkinkan setiap baris dan ambang detektor diperiksa.
 
 ## Pengujian
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -29,10 +30,13 @@ OUTPUT_FILES = {
     "anomaly_events": "09_anomaly_events.csv",
     "anomaly_hourly": "10_anomaly_hourly.csv",
     "metrics": "11_metrics.csv",
-    "pressure_plot": "12_pressure_anomalies.png",
-    "hour_plot": "13_anomaly_by_hour.png",
-    "correlation_plot": "14_correlations.png",
-    "report": "15_report.md",
+    "moving_average_banten": "12_moving_average_banten.png",
+    "moving_average_yogyakarta": "13_moving_average_yogyakarta.png",
+    "moving_average_bali": "14_moving_average_bali.png",
+    "pressure_plot": "15_pressure_anomalies.png",
+    "hour_plot": "16_anomaly_by_hour.png",
+    "correlation_plot": "17_correlations.png",
+    "report": "18_report.md",
 }
 
 
@@ -65,6 +69,54 @@ def _weather_statistics_table(statistics: pd.DataFrame) -> str:
                 "Maksimum": _number(values[(parameter, "max")]),
             })
     return _markdown_table(pd.DataFrame(rows))
+
+
+def _plot_monthly_moving_average(frame: pd.DataFrame, point: str, output_path: Path) -> None:
+    point_data = frame[frame["point"] == point].sort_values("timestamp").copy()
+    point_data["month"] = point_data["timestamp"].dt.strftime("%Y-%m")
+    months = point_data["month"].drop_duplicates().tolist()
+    fig, axes = plt.subplots(4, 3, figsize=(16, 11), sharey=True)
+    flat_axes = axes.flatten()
+
+    for axis, month in zip(flat_axes, months):
+        section = point_data[point_data["month"] == month]
+        axis.plot(section["timestamp"], section["pressure_delta"], color="0.72",
+                  linewidth=0.65, label="Perubahan tekanan")
+        axis.plot(section["timestamp"], section["rolling_mean"], color="#1769aa",
+                  linewidth=1.2, label="Moving average (24 jam)")
+        axis.plot(section["timestamp"], section["anomaly_threshold"], color="#d97706",
+                  linestyle="--", linewidth=1.0, label="Ambang MA + 3σ")
+        detected = section[section["anomaly"]]
+        synthetic = section[section["synthetic_anomaly"]]
+        axis.scatter(detected["timestamp"], detected["pressure_delta"], color="red",
+                     s=20, zorder=4, label="Terdeteksi")
+        axis.scatter(synthetic["timestamp"], synthetic["pressure_delta"], color="#7c3aed",
+                     marker="x", s=24, zorder=5, label="Suntikan sintetis")
+        month_label = pd.Period(month).strftime("%b %Y")
+        axis.set_title(f"{month_label} | deteksi {len(detected)}, suntikan {len(synthetic)}", fontsize=9)
+        axis.xaxis.set_major_locator(mdates.DayLocator(interval=7))
+        axis.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
+        axis.tick_params(axis="x", labelsize=7)
+        axis.grid(True, alpha=0.2)
+
+    for axis in flat_axes[len(months):]:
+        axis.set_visible(False)
+    for axis in flat_axes[::3]:
+        axis.set_ylabel("Perubahan tekanan (hPa/jam)")
+    for axis in flat_axes[-3:]:
+        if axis.get_visible():
+            axis.set_xlabel("Tanggal")
+
+    handles, labels = flat_axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.96), ncol=5, fontsize=9)
+    fig.suptitle(
+        f"Moving average dan deteksi anomali per bulan — {point.title()}",
+        fontsize=14,
+        y=0.99,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.savefig(output_path, dpi=150)
+    plt.close(fig)
 
 
 def write_report(
@@ -111,6 +163,11 @@ def write_report(
         json.dumps(process_details, ensure_ascii=False, indent=2, default=str) + "\n",
         encoding="utf-8",
     )
+
+    for point in config["weather"]["points"]:
+        output_key = f"moving_average_{point['name']}"
+        if output_key in OUTPUT_FILES:
+            _plot_monthly_moving_average(frame, point["name"], output / OUTPUT_FILES[output_key])
 
     first = frame.sort_values(["point", "timestamp"])
     fig, axis = plt.subplots(figsize=(11, 4))
@@ -317,6 +374,14 @@ Grafik memberi kode C1, C2, dan seterusnya yang cocok dengan tabel di atas. Hasi
 
 `{OUTPUT_FILES['detector_series']}` memuat nilai perubahan tekanan, rata-rata bergerak, simpangan baku, ambang tiap baris, label deteksi, dan penanda data sintetis. Detector tidak membaca berkas ground truth; evaluasi dilakukan terpisah.
 
+Grafik moving average disajikan per titik dan dipotong menjadi panel bulanan agar perubahan, garis moving average, ambang, titik yang terdeteksi, dan lokasi injeksi sintetis dapat diperiksa dengan lebih jelas:
+
+- `{OUTPUT_FILES['moving_average_banten']}`
+- `{OUTPUT_FILES['moving_average_yogyakarta']}`
+- `{OUTPUT_FILES['moving_average_bali']}`
+
+Legenda: abu-abu = perubahan tekanan per jam; biru = moving average; oranye putus-putus = ambang; merah = terdeteksi; tanda silang ungu = injeksi sintetis. Tanda silang ungu yang tidak memiliki titik merah menunjukkan anomali sintetis yang tidak terdeteksi.
+
 ### Jumlah deteksi per jam
 
 {_markdown_table(histogram.rename(columns={'hour': 'Jam lokal', 'detections': 'Jumlah deteksi'}))}
@@ -349,14 +414,15 @@ Daftar deteksi ada di `{OUTPUT_FILES['anomaly_events']}`, sedangkan ground truth
 | `{OUTPUT_FILES['anomaly_events']}` | Baris yang ditandai sebagai anomali |
 | `{OUTPUT_FILES['anomaly_hourly']}` | Frekuensi deteksi menurut jam |
 | `{OUTPUT_FILES['metrics']}` | TP, FP, FN, precision, dan recall |
-| `{OUTPUT_FILES['pressure_plot']}`, `{OUTPUT_FILES['hour_plot']}`, `{OUTPUT_FILES['correlation_plot']}` | Grafik hasil pipeline |
+| `{OUTPUT_FILES['moving_average_banten']}`, `{OUTPUT_FILES['moving_average_yogyakarta']}`, `{OUTPUT_FILES['moving_average_bali']}` | Moving average bulanan dan hasil deteksi untuk tiap titik |
+| `{OUTPUT_FILES['pressure_plot']}`, `{OUTPUT_FILES['hour_plot']}`, `{OUTPUT_FILES['correlation_plot']}` | Grafik ringkasan hasil pipeline |
 | `{OUTPUT_FILES['report']}` | Laporan yang menjadi pintu masuk membaca hasil |
 
 Log berurutan dari akuisisi sampai laporan dicatat di `{config['paths']['log_file']}`.
 
 ## Hasil akhir dan interpretasi
 
-Pipeline menyelesaikan seluruh tahap dan menghasilkan data gabungan, hasil statistik, korelasi, daftar deteksi, metrik evaluasi, serta tiga grafik. Pada data ini **{join_stats['mapped_to_weather_rows']} kejadian gempa** berhasil dipasangkan ke rangkaian cuaca. Detektor mengidentifikasi **{int(metric['tp'])} dari {process_details['injection']['injected_anomalies']}** lonjakan sintetis dengan **{int(metric['fp'])}** deteksi tambahan; **{int(metric['fn'])}** lonjakan sintetis tidak terdeteksi.
+Pipeline menyelesaikan seluruh tahap dan menghasilkan data gabungan, hasil statistik, korelasi, daftar deteksi, metrik evaluasi, grafik bulanan moving average untuk tiap titik cuaca, serta grafik ringkasan. Pada data ini **{join_stats['mapped_to_weather_rows']} kejadian gempa** berhasil dipasangkan ke rangkaian cuaca. Detektor mengidentifikasi **{int(metric['tp'])} dari {process_details['injection']['injected_anomalies']}** lonjakan sintetis dengan **{int(metric['fp'])}** deteksi tambahan; **{int(metric['fn'])}** lonjakan sintetis tidak terdeteksi.
 
 {correlation_conclusion} Temuan tersebut hanya berlaku untuk rentang, titik, ambang magnitudo, radius, dan resolusi data yang digunakan. Metrik anomaly menguji lonjakan sintetis, bukan prediksi gempa atau deteksi anomali cuaca nyata.
 

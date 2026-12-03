@@ -105,9 +105,10 @@ Fokus penilaian ada pada kualitas pipeline: validasi, ketahanan terhadap galat, 
   1. Deret waktu tekanan udara dengan titik anomali ditandai.
   2. Histogram deteksi anomali per jam dalam sehari.
   3. Sebaran korelasi antara parameter cuaca dan frekuensi atau magnitudo gempa.
-  4. Peta sebaran gempa dan titik cuaca (opsional).
+  4. Grafik bulanan perubahan tekanan, moving average, ambang, dan deteksi untuk tiap titik cuaca.
+  5. Peta sebaran gempa dan titik cuaca (opsional).
 - FR-26: Menyimpan tabel kejadian anomali ke `output/09_anomaly_events.csv`.
-- FR-27: Menghasilkan laporan evaluasi otomatis (`output/15_report.md`) berisi statistik per jam, metrik precision dan recall, hasil korelasi, dan batasan.
+- FR-27: Menghasilkan laporan evaluasi otomatis (`output/18_report.md`) berisi statistik per jam, metrik precision dan recall, hasil korelasi, dan batasan.
 
 ### 5.9 Logging dan orkestrasi (`main.py`)
 - FR-28: Semua tahap mencatat log ke `logs/pipeline.log` dengan tingkat INFO, WARNING, dan ERROR.
@@ -235,7 +236,7 @@ config.json
 [Evaluasi] --> precision, recall (baca berkas kunci)
     |
     v
-[Laporan] --> grafik, CSV, 15_report.md
+[Laporan] --> grafik, CSV, 18_report.md
 ```
 
 ## 12. Rencana Kerja
@@ -265,4 +266,4 @@ config.json
 - Folder proyek lengkap sesuai Bagian 7 (maksimal 20 MB).
 - `README.md` berisi sumber data, cara instal, dan satu perintah menjalankan program.
 - `logs/pipeline.log` contoh dari satu eksekusi penuh.
-- `output/09_anomaly_events.csv`, `output/11_metrics.csv`, `output/15_report.md`, dan grafik bernomor.
+- `output/09_anomaly_events.csv`, `output/11_metrics.csv`, `output/18_report.md`, dan grafik bernomor.
