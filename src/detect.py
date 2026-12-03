@@ -9,7 +9,8 @@ def detect(frame: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFram
     grouped = result.groupby("point")[detector["series"]]
     result["rolling_mean"] = grouped.transform(lambda values: values.rolling(detector["window"], min_periods=3).mean())
     result["rolling_std"] = grouped.transform(lambda values: values.rolling(detector["window"], min_periods=3).std())
-    result["anomaly"] = result[detector["series"]] > result["rolling_mean"] + detector["k"] * result["rolling_std"]
+    result["anomaly_threshold"] = result["rolling_mean"] + detector["k"] * result["rolling_std"]
+    result["anomaly"] = result[detector["series"]] > result["anomaly_threshold"]
     events = result[result["anomaly"]][["timestamp", "point", detector["series"], "rolling_mean", "rolling_std"]].copy()
     events["hour"] = events["timestamp"].dt.hour
     return result, events

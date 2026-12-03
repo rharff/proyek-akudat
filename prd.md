@@ -98,7 +98,7 @@ Fokus penilaian ada pada kualitas pipeline: validasi, ketahanan terhadap galat, 
 ### 5.7 Berkas kunci anomali dan evaluasi (`src/inject.py`, `src/evaluate.py`)
 - FR-22: Skrip `inject.py` menyuntikkan lonjakan sintetis pada jam acak dengan seed tetap, menyimpan data bersuntikan, dan menulis daftar jam anomali ke `data/ground_truth/anomaly_key.csv`.
 - FR-23: `evaluate.py` adalah satu-satunya modul yang membaca berkas kunci. Modul ini menghitung TP, FP, FN, precision, dan recall.
-- FR-24: Hasil evaluasi disimpan ke `output/metrics.csv`.
+- FR-24: Hasil evaluasi disimpan ke `output/11_metrics.csv`.
 
 ### 5.8 Visualisasi dan laporan (`src/report.py`)
 - FR-25: Minimal 3 grafik, masing-masing dengan judul, label sumbu, dan satuan. Rencana:
@@ -106,8 +106,8 @@ Fokus penilaian ada pada kualitas pipeline: validasi, ketahanan terhadap galat, 
   2. Histogram deteksi anomali per jam dalam sehari.
   3. Sebaran korelasi antara parameter cuaca dan frekuensi atau magnitudo gempa.
   4. Peta sebaran gempa dan titik cuaca (opsional).
-- FR-26: Menyimpan tabel kejadian anomali ke `output/anomaly_events.csv`.
-- FR-27: Menghasilkan laporan evaluasi otomatis (`output/report.md`) berisi statistik per jam, metrik precision dan recall, hasil korelasi, dan batasan.
+- FR-26: Menyimpan tabel kejadian anomali ke `output/09_anomaly_events.csv`.
+- FR-27: Menghasilkan laporan evaluasi otomatis (`output/15_report.md`) berisi statistik per jam, metrik precision dan recall, hasil korelasi, dan batasan.
 
 ### 5.9 Logging dan orkestrasi (`main.py`)
 - FR-28: Semua tahap mencatat log ke `logs/pipeline.log` dengan tingkat INFO, WARNING, dan ERROR.
@@ -235,19 +235,10 @@ config.json
 [Evaluasi] --> precision, recall (baca berkas kunci)
     |
     v
-[Laporan] --> grafik, CSV, report.md
+[Laporan] --> grafik, CSV, 15_report.md
 ```
 
-## 12. Pembagian Tugas
-
-| Anggota | Tanggung jawab |
-| --- | --- |
-| Raihan | `acquire.py`, retry, penyimpanan data mentah, `config.json` |
-| Dika | `validate.py`, `clean.py`, `merge.py` |
-| Diwa | `analyze.py`, `detect.py`, `inject.py`, `evaluate.py` |
-| Aiko | `report.py`, logging, folder `tests/`, README, laporan akhir |
-
-## 13. Rencana Kerja
+## 12. Rencana Kerja
 
 | Tahap | Kegiatan | Keluaran |
 | --- | --- | --- |
@@ -258,7 +249,7 @@ config.json
 | 5 | Laporan otomatis, logging, uji 3 skenario gagal | Laporan, log contoh |
 | 6 | README, uji jalan ulang dari folder bersih, laporan, presentasi dan demo | Paket akhir |
 
-## 14. Risiko dan Mitigasi
+## 13. Risiko dan Mitigasi
 
 | Risiko | Mitigasi |
 | --- | --- |
@@ -269,9 +260,9 @@ config.json
 | Data cuaca terbaru belum tersedia (keterlambatan ERA5) | Akhiri rentang tanggal minimal 7 hari sebelum hari pengambilan |
 | Korelasi lemah atau tidak signifikan | Dilaporkan apa adanya beserta batasannya, bukan dipaksakan |
 
-## 15. Keluaran Akhir
+## 14. Keluaran Akhir
 
 - Folder proyek lengkap sesuai Bagian 7 (maksimal 20 MB).
 - `README.md` berisi sumber data, cara instal, dan satu perintah menjalankan program.
 - `logs/pipeline.log` contoh dari satu eksekusi penuh.
-- `output/anomaly_events.csv`, `output/metrics.csv`, `output/report.md`, dan grafik.
+- `output/09_anomaly_events.csv`, `output/11_metrics.csv`, `output/15_report.md`, dan grafik bernomor.

@@ -24,11 +24,12 @@ def _get(url: str, params: dict[str, Any], network: dict[str, Any], logger) -> r
     raise RuntimeError(f"Permintaan gagal setelah retry: {last_error}") from last_error
 
 
-def acquire(config: dict[str, Any], logger) -> tuple[list[Path], Path]:
+def acquire(config: dict[str, Any], logger) -> tuple[list[Path], Path, list[dict[str, Any]]]:
     raw_dir = Path(config["paths"]["raw_dir"])
     raw_dir.mkdir(parents=True, exist_ok=True)
     date_range = config["date_range"]
     weather_files: list[Path] = []
+    details: list[dict[str, Any]] = []
     for point in config["weather"]["points"]:
         target = raw_dir / f"weather_{point['name']}.json"
         params = {
@@ -37,15 +38,26 @@ def acquire(config: dict[str, Any], logger) -> tuple[list[Path], Path]:
             "hourly": ",".join(config["weather"]["hourly"]),
             "timezone": config["timezone"],
         }
+        source = "api"
         try:
             response = _get(config["weather"]["endpoint"], params, config["network"], logger)
             target.write_text(response.text, encoding="utf-8")
-            logger.info("Cuaca mentah disimpan: %s", target)
+            logger.info("Cuaca Open-Meteo diterima untuk %s dan disimpan: %s", point["name"], target)
         except (RuntimeError, OSError) as error:
             if not target.is_file():
                 raise RuntimeError(f"Cuaca gagal dan salinan lokal tidak tersedia: {target}") from error
+            source = "local_cache"
             logger.warning("Memakai salinan cuaca lokal: %s", target)
         weather_files.append(target)
+        details.append({
+            "dataset": "weather",
+            "location": point["name"],
+            "endpoint": config["weather"]["endpoint"],
+            "query": params,
+            "retrieval": source,
+            "raw_file": str(target),
+            "file_bytes": target.stat().st_size,
+        })
 
     quake_file = raw_dir / "earthquakes.csv"
     params = {
@@ -54,6 +66,7 @@ def acquire(config: dict[str, Any], logger) -> tuple[list[Path], Path]:
         "minlatitude": config["quake"]["bbox"]["minlat"], "maxlatitude": config["quake"]["bbox"]["maxlat"],
         "minlongitude": config["quake"]["bbox"]["minlon"], "maxlongitude": config["quake"]["bbox"]["maxlon"],
     }
+    source = "api"
     try:
         response = _get(config["quake"]["endpoint"], params, config["network"], logger)
         quake_file.write_text(response.text, encoding="utf-8")
@@ -61,8 +74,18 @@ def acquire(config: dict[str, Any], logger) -> tuple[list[Path], Path]:
     except (RuntimeError, OSError) as error:
         if not quake_file.is_file():
             raise RuntimeError(f"Gempa gagal dan salinan lokal tidak tersedia: {quake_file}") from error
+        source = "local_cache"
         logger.warning("Memakai salinan gempa lokal: %s", quake_file)
-    return weather_files, quake_file
+    details.append({
+        "dataset": "earthquakes",
+        "location": "configured_bbox",
+        "endpoint": config["quake"]["endpoint"],
+        "query": params,
+        "retrieval": source,
+        "raw_file": str(quake_file),
+        "file_bytes": quake_file.stat().st_size,
+    })
+    return weather_files, quake_file, details
 
 
 def load_weather(path: str | Path, point: dict[str, Any]) -> pd.DataFrame:
