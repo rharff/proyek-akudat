@@ -1,0 +1,181 @@
+{
+  "started_at": "2026-12-03T10:19:17.065640+07:00",
+  "network": {
+    "timeout_s": 15,
+    "max_retries": 3,
+    "backoff_s": 2
+  },
+  "acquisition": [
+    {
+      "dataset": "weather",
+      "location": "banten",
+      "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+      "query": {
+        "latitude": -6.4,
+        "longitude": 106.1,
+        "start_date": "2025-10-01",
+        "end_date": "2026-09-30",
+        "hourly": "temperature_2m,relative_humidity_2m,surface_pressure,precipitation",
+        "timezone": "Asia/Jakarta"
+      },
+      "retrieval": "api",
+      "raw_file": "data/raw/weather_banten.json",
+      "file_bytes": 340229,
+      "raw_rows": 8760
+    },
+    {
+      "dataset": "weather",
+      "location": "yogyakarta",
+      "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+      "query": {
+        "latitude": -7.8,
+        "longitude": 110.37,
+        "start_date": "2025-10-01",
+        "end_date": "2026-09-30",
+        "hourly": "temperature_2m,relative_humidity_2m,surface_pressure,precipitation",
+        "timezone": "Asia/Jakarta"
+      },
+      "retrieval": "api",
+      "raw_file": "data/raw/weather_yogyakarta.json",
+      "file_bytes": 336826,
+      "raw_rows": 8760
+    },
+    {
+      "dataset": "weather",
+      "location": "bali",
+      "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+      "query": {
+        "latitude": -8.45,
+        "longitude": 115.18,
+        "start_date": "2025-10-01",
+        "end_date": "2026-09-30",
+        "hourly": "temperature_2m,relative_humidity_2m,surface_pressure,precipitation",
+        "timezone": "Asia/Jakarta"
+      },
+      "retrieval": "api",
+      "raw_file": "data/raw/weather_bali.json",
+      "file_bytes": 333349,
+      "raw_rows": 8760
+    },
+    {
+      "dataset": "earthquakes",
+      "location": "configured_bbox",
+      "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "query": {
+        "format": "csv",
+        "starttime": "2025-10-01",
+        "endtime": "2026-09-30",
+        "minmagnitude": 4.0,
+        "minlatitude": -12,
+        "maxlatitude": -5,
+        "minlongitude": 105,
+        "maxlongitude": 117
+      },
+      "retrieval": "api",
+      "raw_file": "data/raw/earthquakes.csv",
+      "file_bytes": 24260,
+      "raw_rows": 126
+    }
+  ],
+  "validation": {
+    "weather_required_columns": [
+      "point",
+      "precipitation",
+      "relative_humidity_2m",
+      "surface_pressure",
+      "temperature_2m",
+      "time"
+    ],
+    "weather_columns_found": [
+      "time",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "surface_pressure",
+      "precipitation",
+      "point",
+      "lat",
+      "lon"
+    ],
+    "quake_required_columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "mag"
+    ],
+    "quake_columns_found": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "mag",
+      "magType",
+      "nst",
+      "gap",
+      "dmin",
+      "rms",
+      "net",
+      "id",
+      "updated",
+      "place",
+      "type",
+      "horizontalError",
+      "depthError",
+      "magError",
+      "magNst",
+      "status",
+      "locationSource",
+      "magSource"
+    ],
+    "status": "passed"
+  },
+  "cleaning": {
+    "weather": {
+      "input_rows": 26280,
+      "invalid_timestamps": 0,
+      "missing_keys": 0,
+      "duplicate_keys_removed": 0,
+      "numeric_null_values": 0,
+      "output_rows": 26280,
+      "removed_rows": 0
+    },
+    "earthquakes": {
+      "input_rows": 126,
+      "invalid_records": 0,
+      "duplicate_records_removed": 0,
+      "output_rows": 126,
+      "removed_rows": 0
+    }
+  },
+  "merge": {
+    "weather_rows": 26280,
+    "earthquake_rows": 126,
+    "mapped_to_weather_rows": 112,
+    "outside_radius": 14,
+    "no_matching_weather_hour": 0,
+    "unique_hourly_join_keys_with_quakes": 112,
+    "merged_rows": 26280,
+    "match_radius_km": 300,
+    "time_rounding": "nearest_hour"
+  },
+  "merged_missing_values": {
+    "time": 0,
+    "temperature_2m": 0,
+    "relative_humidity_2m": 0,
+    "surface_pressure": 0,
+    "precipitation": 0,
+    "point": 0,
+    "lat": 0,
+    "lon": 0,
+    "timestamp": 0,
+    "earthquake_count": 0,
+    "max_magnitude": 26168,
+    "pressure_delta": 3
+  },
+  "injection": {
+    "requested_anomalies": 30,
+    "injected_anomalies": 30,
+    "seed": 42,
+    "magnitude_sigma": 5.0
+  },
+  "completed_at": "2026-12-03T10:19:22.826015+07:00"
+}

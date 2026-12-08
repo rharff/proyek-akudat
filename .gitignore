@@ -11,11 +11,3 @@ coverage.xml
 .vscode/
 .idea/
 .DS_Store
-data/raw/*
-data/ground_truth/*
-output/*
-logs/*
-!data/raw/.gitkeep
-!data/ground_truth/.gitkeep
-!output/.gitkeep
-!logs/.gitkeep

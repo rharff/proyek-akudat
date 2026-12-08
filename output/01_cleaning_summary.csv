@@ -1,0 +1,13 @@
+dataset,metric,value
+weather,input_rows,26280
+weather,invalid_timestamps,0
+weather,missing_keys,0
+weather,duplicate_keys_removed,0
+weather,numeric_null_values,0
+weather,output_rows,26280
+weather,removed_rows,0
+earthquakes,input_rows,126
+earthquakes,invalid_records,0
+earthquakes,duplicate_records_removed,0
+earthquakes,output_rows,126
+earthquakes,removed_rows,0

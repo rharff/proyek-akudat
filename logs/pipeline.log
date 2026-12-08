@@ -1,0 +1,163 @@
+2026-11-23 20:51:18,304 INFO Pipeline dimulai
+2026-11-23 20:51:19,776 INFO Cuaca mentah disimpan: data/raw/weather_jawa_barat_selatan.json
+2026-11-23 20:51:21,033 INFO Cuaca mentah disimpan: data/raw/weather_yogyakarta.json
+2026-11-23 20:51:22,556 INFO Cuaca mentah disimpan: data/raw/weather_bali.json
+2026-11-23 20:51:23,657 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-11-23 20:51:23,736 WARNING Gempa tidak terpetakan: 19
+2026-11-23 20:51:24,720 INFO Pipeline selesai: 26280 baris, 19 gempa tidak terpetakan
+2026-11-23 20:52:39,615 INFO Pipeline dimulai
+2026-11-23 20:52:40,949 INFO Cuaca mentah disimpan: data/raw/weather_banten.json
+2026-11-23 20:52:56,163 WARNING Percobaan jaringan 1/3 gagal: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15)
+2026-11-23 20:53:13,418 WARNING Percobaan jaringan 2/3 gagal: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15)
+2026-11-23 20:53:18,936 WARNING Percobaan jaringan 3/3 gagal: 502 Server Error: Bad Gateway for url: https://archive-api.open-meteo.com/v1/archive?latitude=-7.8&longitude=110.37&start_date=2025-10-01&end_date=2026-09-30&hourly=temperature_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cprecipitation&timezone=Asia%2FJakarta
+2026-11-23 20:53:18,936 WARNING Memakai salinan cuaca lokal: data/raw/weather_yogyakarta.json
+2026-11-23 20:53:19,701 WARNING Percobaan jaringan 1/3 gagal: 502 Server Error: Bad Gateway for url: https://archive-api.open-meteo.com/v1/archive?latitude=-8.45&longitude=115.18&start_date=2025-10-01&end_date=2026-09-30&hourly=temperature_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cprecipitation&timezone=Asia%2FJakarta
+2026-11-23 20:53:37,564 WARNING Percobaan jaringan 2/3 gagal: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15)
+2026-11-23 20:53:43,718 WARNING Percobaan jaringan 3/3 gagal: 502 Server Error: Bad Gateway for url: https://archive-api.open-meteo.com/v1/archive?latitude=-8.45&longitude=115.18&start_date=2025-10-01&end_date=2026-09-30&hourly=temperature_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cprecipitation&timezone=Asia%2FJakarta
+2026-11-23 20:53:43,718 WARNING Memakai salinan cuaca lokal: data/raw/weather_bali.json
+2026-11-23 20:53:44,588 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-11-23 20:53:44,672 WARNING Gempa tidak terpetakan: 14
+2026-11-23 20:53:45,533 INFO Pipeline selesai: 26280 baris, 14 gempa tidak terpetakan
+2026-11-23 21:00:27,783 INFO Pipeline dimulai
+2026-11-23 21:00:29,255 INFO Cuaca mentah disimpan: data/raw/weather_banten.json
+2026-11-23 21:00:32,643 INFO Cuaca mentah disimpan: data/raw/weather_yogyakarta.json
+2026-11-23 21:00:34,544 INFO Cuaca mentah disimpan: data/raw/weather_bali.json
+2026-11-23 21:00:35,678 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-11-23 21:00:35,738 WARNING Gempa tidak terpetakan: 14
+2026-11-23 21:00:36,526 INFO Pipeline selesai: 26280 baris, 14 gempa tidak terpetakan
+2026-11-24 19:21:36,961 INFO Pipeline dimulai
+2026-11-24 19:21:39,699 INFO Cuaca mentah disimpan: data/raw/weather_banten.json
+2026-11-24 19:21:41,788 INFO Cuaca mentah disimpan: data/raw/weather_yogyakarta.json
+2026-11-24 19:21:43,021 INFO Cuaca mentah disimpan: data/raw/weather_bali.json
+2026-11-24 19:21:44,159 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-11-24 19:21:44,216 WARNING Gempa tidak terpetakan: 14
+2026-11-24 19:21:45,094 INFO Pipeline selesai: 26280 baris, 14 gempa tidak terpetakan
+2026-12-03 10:01:58,878 INFO Pipeline dimulai
+2026-12-03 10:02:03,702 INFO Cuaca Open-Meteo diterima untuk banten dan disimpan: data/raw/weather_banten.json
+2026-12-03 10:02:06,142 INFO Cuaca Open-Meteo diterima untuk yogyakarta dan disimpan: data/raw/weather_yogyakarta.json
+2026-12-03 10:02:11,550 INFO Cuaca Open-Meteo diterima untuk bali dan disimpan: data/raw/weather_bali.json
+2026-12-03 10:02:12,688 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-12-03 10:02:12,689 INFO Memuat hasil API dan menghitung jumlah data mentah
+2026-12-03 10:02:12,714 INFO Validasi skema dimulai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:02:12,716 INFO Cleaning data cuaca dan gempa dimulai
+2026-12-03 10:02:12,751 INFO Cleaning selesai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:02:12,751 INFO Join waktu dan lokasi dimulai
+2026-12-03 10:02:12,848 INFO Join selesai: 112 gempa masuk baris cuaca, 14 di luar radius, 0 tidak punya jam cuaca
+2026-12-03 10:02:12,866 INFO Tabel gabungan selesai: 26280 baris, 12 kolom
+2026-12-03 10:02:12,866 INFO Analisis statistik dan korelasi dimulai
+2026-12-03 10:02:12,906 INFO Analisis selesai: 8 pasangan korelasi dihitung
+2026-12-03 10:02:12,906 INFO Injeksi lonjakan sintetis untuk pengujian dimulai
+2026-12-03 10:02:12,914 INFO Injeksi selesai: 30 lonjakan sintetis ditambahkan
+2026-12-03 10:02:12,914 INFO Deteksi moving average dan ambang k-sigma dimulai
+2026-12-03 10:02:12,923 INFO Deteksi selesai: 24 baris ditandai anomali
+2026-12-03 10:02:12,923 INFO Evaluasi terhadap berkas ground truth dimulai
+2026-12-03 10:02:12,925 INFO Evaluasi selesai: precision=0.875 recall=0.700
+2026-12-03 10:02:14,826 INFO Pipeline selesai: 26280 baris gabungan, 112 gempa dipetakan, 14 di luar radius
+2026-12-03 10:04:11,725 INFO Pipeline dimulai
+2026-12-03 10:04:12,938 INFO Cuaca Open-Meteo diterima untuk banten dan disimpan: data/raw/weather_banten.json
+2026-12-03 10:04:15,314 INFO Cuaca Open-Meteo diterima untuk yogyakarta dan disimpan: data/raw/weather_yogyakarta.json
+2026-12-03 10:04:17,362 INFO Cuaca Open-Meteo diterima untuk bali dan disimpan: data/raw/weather_bali.json
+2026-12-03 10:04:18,473 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-12-03 10:04:18,474 INFO Memuat hasil API dan menghitung jumlah data mentah
+2026-12-03 10:04:18,484 INFO Data mentah cuaca banten: 8760 baris, 340229 byte
+2026-12-03 10:04:18,490 INFO Data mentah cuaca yogyakarta: 8760 baris, 336826 byte
+2026-12-03 10:04:18,496 INFO Data mentah cuaca bali: 8760 baris, 333349 byte
+2026-12-03 10:04:18,500 INFO Data mentah gempa: 126 kejadian, 24260 byte
+2026-12-03 10:04:18,500 INFO Validasi skema dimulai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:04:18,503 INFO Cleaning data cuaca dan gempa dimulai
+2026-12-03 10:04:18,539 INFO Cleaning selesai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:04:18,539 INFO Baris dibuang saat cleaning: cuaca=0 (timestamp invalid=0, duplikat=0), gempa=0 (record invalid=0, duplikat=0)
+2026-12-03 10:04:18,539 INFO Join waktu dan lokasi dimulai
+2026-12-03 10:04:18,638 INFO Join selesai: 112 gempa masuk baris cuaca, 14 di luar radius, 0 tidak punya jam cuaca
+2026-12-03 10:04:18,651 INFO Tabel gabungan selesai: 26280 baris, 12 kolom
+2026-12-03 10:04:18,651 INFO Analisis statistik dan korelasi dimulai
+2026-12-03 10:04:18,686 INFO Analisis selesai: 8 pasangan korelasi dihitung
+2026-12-03 10:04:18,686 INFO Injeksi lonjakan sintetis untuk pengujian dimulai
+2026-12-03 10:04:18,693 INFO Injeksi selesai: 30 lonjakan sintetis ditambahkan
+2026-12-03 10:04:18,693 INFO Deteksi moving average dan ambang k-sigma dimulai
+2026-12-03 10:04:18,693 INFO Parameter detector: deret=pressure_delta, jendela=24 sampel, k=3.000
+2026-12-03 10:04:18,702 INFO Deteksi selesai: 24 baris ditandai anomali
+2026-12-03 10:04:18,702 INFO Evaluasi terhadap berkas ground truth dimulai
+2026-12-03 10:04:18,704 INFO Evaluasi selesai: TP=21 FP=3 FN=9 precision=0.875 recall=0.700
+2026-12-03 10:04:20,497 INFO Pipeline selesai: 26280 baris gabungan, 112 gempa dipetakan, 14 di luar radius
+2026-12-03 10:08:30,303 INFO Pipeline dimulai
+2026-12-03 10:08:31,532 INFO Cuaca Open-Meteo diterima untuk banten dan disimpan: data/raw/weather_banten.json
+2026-12-03 10:08:34,433 INFO Cuaca Open-Meteo diterima untuk yogyakarta dan disimpan: data/raw/weather_yogyakarta.json
+2026-12-03 10:08:35,936 INFO Cuaca Open-Meteo diterima untuk bali dan disimpan: data/raw/weather_bali.json
+2026-12-03 10:08:36,851 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-12-03 10:08:36,853 INFO Memuat hasil API dan menghitung jumlah data mentah
+2026-12-03 10:08:36,862 INFO Data mentah cuaca banten: 8760 baris, 340229 byte
+2026-12-03 10:08:36,868 INFO Data mentah cuaca yogyakarta: 8760 baris, 336827 byte
+2026-12-03 10:08:36,874 INFO Data mentah cuaca bali: 8760 baris, 333350 byte
+2026-12-03 10:08:36,877 INFO Data mentah gempa: 126 kejadian, 24260 byte
+2026-12-03 10:08:36,877 INFO Validasi skema dimulai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:08:36,879 INFO Cleaning data cuaca dan gempa dimulai
+2026-12-03 10:08:36,913 INFO Cleaning selesai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:08:36,914 INFO Baris dibuang saat cleaning: cuaca=0 (timestamp invalid=0, duplikat=0), gempa=0 (record invalid=0, duplikat=0)
+2026-12-03 10:08:36,914 INFO Join waktu dan lokasi dimulai
+2026-12-03 10:08:37,013 INFO Join selesai: 112 gempa masuk baris cuaca, 14 di luar radius, 0 tidak punya jam cuaca
+2026-12-03 10:08:37,026 INFO Tabel gabungan selesai: 26280 baris, 12 kolom
+2026-12-03 10:08:37,026 INFO Analisis statistik dan korelasi dimulai
+2026-12-03 10:08:37,058 INFO Analisis selesai: 8 pasangan korelasi dihitung
+2026-12-03 10:08:37,058 INFO Injeksi lonjakan sintetis untuk pengujian dimulai
+2026-12-03 10:08:37,065 INFO Injeksi selesai: 30 lonjakan sintetis ditambahkan
+2026-12-03 10:08:37,066 INFO Deteksi moving average dan ambang k-sigma dimulai
+2026-12-03 10:08:37,066 INFO Parameter detector: deret=pressure_delta, jendela=24 sampel, k=3.000
+2026-12-03 10:08:37,074 INFO Deteksi selesai: 24 baris ditandai anomali
+2026-12-03 10:08:37,074 INFO Evaluasi terhadap berkas ground truth dimulai
+2026-12-03 10:08:37,076 INFO Evaluasi selesai: TP=21 FP=3 FN=9 precision=0.875 recall=0.700
+2026-12-03 10:08:38,881 INFO Pipeline selesai: 26280 baris gabungan, 112 gempa dipetakan, 14 di luar radius
+2026-12-03 10:18:41,397 INFO Pipeline dimulai
+2026-12-03 10:18:42,633 INFO Cuaca Open-Meteo diterima untuk banten dan disimpan: data/raw/weather_banten.json
+2026-12-03 10:18:43,818 INFO Cuaca Open-Meteo diterima untuk yogyakarta dan disimpan: data/raw/weather_yogyakarta.json
+2026-12-03 10:18:45,042 INFO Cuaca Open-Meteo diterima untuk bali dan disimpan: data/raw/weather_bali.json
+2026-12-03 10:18:45,926 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-12-03 10:18:45,927 INFO Memuat hasil API dan menghitung jumlah data mentah
+2026-12-03 10:18:45,933 INFO Data mentah cuaca banten: 8760 baris, 340229 byte
+2026-12-03 10:18:45,941 INFO Data mentah cuaca yogyakarta: 8760 baris, 336827 byte
+2026-12-03 10:18:45,947 INFO Data mentah cuaca bali: 8760 baris, 333350 byte
+2026-12-03 10:18:45,949 INFO Data mentah gempa: 126 kejadian, 24260 byte
+2026-12-03 10:18:45,949 INFO Validasi skema dimulai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:18:45,953 INFO Cleaning data cuaca dan gempa dimulai
+2026-12-03 10:18:45,997 INFO Cleaning selesai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:18:45,997 INFO Baris dibuang saat cleaning: cuaca=0 (timestamp invalid=0, duplikat=0), gempa=0 (record invalid=0, duplikat=0)
+2026-12-03 10:18:45,997 INFO Join waktu dan lokasi dimulai
+2026-12-03 10:18:46,102 INFO Join selesai: 112 gempa masuk baris cuaca, 14 di luar radius, 0 tidak punya jam cuaca
+2026-12-03 10:18:46,116 INFO Tabel gabungan selesai: 26280 baris, 12 kolom
+2026-12-03 10:18:46,116 INFO Analisis statistik dan korelasi dimulai
+2026-12-03 10:18:46,162 INFO Analisis selesai: 8 pasangan korelasi dihitung
+2026-12-03 10:18:46,162 INFO Injeksi lonjakan sintetis untuk pengujian dimulai
+2026-12-03 10:18:46,170 INFO Injeksi selesai: 30 lonjakan sintetis ditambahkan
+2026-12-03 10:18:46,170 INFO Deteksi moving average dan ambang k-sigma dimulai
+2026-12-03 10:18:46,170 INFO Parameter detector: deret=pressure_delta, jendela=24 sampel, k=3.000
+2026-12-03 10:18:46,180 INFO Deteksi selesai: 24 baris ditandai anomali
+2026-12-03 10:18:46,181 INFO Evaluasi terhadap berkas ground truth dimulai
+2026-12-03 10:18:46,183 INFO Evaluasi selesai: TP=21 FP=3 FN=9 precision=0.875 recall=0.700
+2026-12-03 10:18:52,241 INFO Pipeline selesai: 26280 baris gabungan, 112 gempa dipetakan, 14 di luar radius
+2026-12-03 10:19:17,065 INFO Pipeline dimulai
+2026-12-03 10:19:18,229 INFO Cuaca Open-Meteo diterima untuk banten dan disimpan: data/raw/weather_banten.json
+2026-12-03 10:19:19,791 INFO Cuaca Open-Meteo diterima untuk yogyakarta dan disimpan: data/raw/weather_yogyakarta.json
+2026-12-03 10:19:21,228 INFO Cuaca Open-Meteo diterima untuk bali dan disimpan: data/raw/weather_bali.json
+2026-12-03 10:19:22,578 INFO Gempa mentah disimpan: data/raw/earthquakes.csv
+2026-12-03 10:19:22,579 INFO Memuat hasil API dan menghitung jumlah data mentah
+2026-12-03 10:19:22,589 INFO Data mentah cuaca banten: 8760 baris, 340229 byte
+2026-12-03 10:19:22,595 INFO Data mentah cuaca yogyakarta: 8760 baris, 336826 byte
+2026-12-03 10:19:22,601 INFO Data mentah cuaca bali: 8760 baris, 333349 byte
+2026-12-03 10:19:22,603 INFO Data mentah gempa: 126 kejadian, 24260 byte
+2026-12-03 10:19:22,604 INFO Validasi skema dimulai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:19:22,606 INFO Cleaning data cuaca dan gempa dimulai
+2026-12-03 10:19:22,641 INFO Cleaning selesai: 26280 baris cuaca, 126 baris gempa
+2026-12-03 10:19:22,641 INFO Baris dibuang saat cleaning: cuaca=0 (timestamp invalid=0, duplikat=0), gempa=0 (record invalid=0, duplikat=0)
+2026-12-03 10:19:22,641 INFO Join waktu dan lokasi dimulai
+2026-12-03 10:19:22,762 INFO Join selesai: 112 gempa masuk baris cuaca, 14 di luar radius, 0 tidak punya jam cuaca
+2026-12-03 10:19:22,775 INFO Tabel gabungan selesai: 26280 baris, 12 kolom
+2026-12-03 10:19:22,775 INFO Analisis statistik dan korelasi dimulai
+2026-12-03 10:19:22,807 INFO Analisis selesai: 8 pasangan korelasi dihitung
+2026-12-03 10:19:22,807 INFO Injeksi lonjakan sintetis untuk pengujian dimulai
+2026-12-03 10:19:22,814 INFO Injeksi selesai: 30 lonjakan sintetis ditambahkan
+2026-12-03 10:19:22,814 INFO Deteksi moving average dan ambang k-sigma dimulai
+2026-12-03 10:19:22,814 INFO Parameter detector: deret=pressure_delta, jendela=24 sampel, k=3.000
+2026-12-03 10:19:22,823 INFO Deteksi selesai: 24 baris ditandai anomali
+2026-12-03 10:19:22,824 INFO Evaluasi terhadap berkas ground truth dimulai
+2026-12-03 10:19:22,825 INFO Evaluasi selesai: TP=21 FP=3 FN=9 precision=0.875 recall=0.700
+2026-12-03 10:19:28,477 INFO Pipeline selesai: 26280 baris gabungan, 112 gempa dipetakan, 14 di luar radius
